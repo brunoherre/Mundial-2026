@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<!-- saved from url=(0055)file:///C:/Users/34618_xe/Downloads/mundial_2026_1.html -->
+<html lang="es"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚽ Mundial 2026</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #1a1f3a; color: #fff; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .header { background: #FFD700; color: #000; padding: 20px; border-radius: 8px; margin-bottom: 20px; font-weight: bold; font-size: 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+        .header-title { flex: 1; }
+        .header-buttons { display: flex; gap: 10px; }
+        .tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+        .tab { padding: 10px 20px; border: 2px solid #FFD700; background: transparent; color: #FFD700; cursor: pointer; border-radius: 6px; font-weight: bold; }
+        .tab.active { background: #FFD700; color: #000; }
+        .card { background: rgba(0,82,204,0.1); border: 1px solid #FFD700; padding: 20px; border-radius: 8px; margin-bottom: 20px; max-height: 80vh; overflow-y: auto; }
+        .section-title { font-size: 1.3rem; color: #FFD700; margin: 20px 0 15px 0; font-weight: bold; }
+        .subsection-title { font-size: 1.1rem; color: #FFD700; margin: 20px 0 15px 0; padding: 10px; background: rgba(255,215,0,0.1); border-left: 3px solid #FFD700; }
+        input, select { width: 100%; padding: 10px; background: rgba(0,82,204,0.2); border: 1px solid #0052CC; border-radius: 4px; color: #FFD700; margin: 5px 0 10px 0; }
+        input:focus, select:focus { outline: none; border-color: #FFD700; }
+        button { padding: 10px 20px; background: #FFD700; color: #000; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; margin: 10px 0; }
+        button:hover { opacity: 0.8; }
+        .btn-salir { background: rgba(255,215,0,0.2); color: #FFD700; margin: 0; padding: 10px 15px; font-size: 0.9rem; }
+        .btn-limpiar { background: #ff6b6b; color: #fff; margin: 0; padding: 10px 15px; font-size: 0.9rem; }
+        .btn-guardar { background: #4CAF50; color: #fff; width: 100%; margin-top: 30px; padding: 15px; font-size: 1.1rem; }
+        .partido { display: grid; grid-template-columns: 2fr 0.6fr 0.6fr 2fr; gap: 10px; align-items: center; padding: 10px; background: rgba(0,82,204,0.05); margin: 5px 0; border-radius: 4px; }
+        .partido span { font-weight: bold; font-size: 0.9rem; }
+        .partido input { width: 100%; margin: 0; padding: 8px; text-align: center; }
+        .cruce { display: grid; grid-template-columns: 1.5fr 1fr 1.5fr 1.5fr; gap: 8px; align-items: center; padding: 8px; background: rgba(0,82,204,0.05); margin: 5px 0; border-radius: 4px; }
+        .cruce input { width: 100%; margin: 0; padding: 6px; }
+        .cruce span { text-align: center; font-weight: bold; font-size: 0.85rem; }
+        .login-screen { display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .login-box { background: rgba(0,82,204,0.2); border: 2px solid #FFD700; padding: 40px; border-radius: 10px; text-align: center; max-width: 400px; }
+        .login-box h1 { color: #FFD700; margin-bottom: 30px; font-size: 2rem; }
+        .login-box button { width: 100%; margin: 10px 0; }
+        .select-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 20px 0; }
+        .select-grid button { margin: 0; text-align: left; padding: 15px; }
+        .tabla { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 0.85rem; table-layout: fixed; }
+        .tabla th { background: rgba(255,215,0,0.2); color: #FFD700; padding: 10px; text-align: center; font-weight: bold; border-bottom: 2px solid #FFD700; }
+        .tabla td { padding: 10px; border-bottom: 1px solid rgba(255,215,0,0.1); text-align: center; word-break: break-word; }
+        .tabla td:first-child { text-align: left; }
+        .tabla tr:hover { background: rgba(0,82,204,0.05); }
+        .ranking-item { display: grid; grid-template-columns: 0.5fr 3fr 2fr; gap: 15px; align-items: center; padding: 15px; background: rgba(0,82,204,0.05); margin: 10px 0; border-radius: 4px; border-left: 4px solid #FFD700; }
+        .ranking-pos { font-size: 1.5rem; font-weight: bold; color: #FFD700; text-align: center; }
+        .ranking-name { font-weight: bold; color: #E8F4FF; }
+        .ranking-pts { font-size: 1.2rem; font-weight: bold; color: #FFD700; text-align: right; }
+        .pregunta-admin { display: grid; grid-template-columns: 2fr 3fr; gap: 15px; align-items: center; margin-bottom: 15px; padding: 10px; background: rgba(0,82,204,0.05); border-radius: 4px; }
+        .arbol { margin: 20px 0; padding: 20px; background: rgba(0,82,204,0.05); border-radius: 8px; }
+        .arbol-fase { margin-bottom: 30px; }
+        .arbol-titulo { color: #FFD700; font-weight: bold; font-size: 1rem; margin-bottom: 10px; }
+        .arbol-cruce { display: grid; grid-template-columns: 2fr 0.5fr 2fr 2fr; gap: 10px; align-items: center; margin: 8px 0; padding: 8px; background: rgba(255,215,0,0.05); border-radius: 4px; }
+        .arbol-eq { padding: 6px; background: rgba(0,82,204,0.2); border-radius: 4px; text-align: center; font-size: 0.9rem; }
+        .arbol-vs { text-align: center; color: #FFD700; font-weight: bold; }
+        .arbol-ganador { padding: 6px; background: rgba(255,215,0,0.2); border-radius: 4px; text-align: center; font-weight: bold; color: #FFD700; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+    <div id="app">
+                <div class="container">
+                    <div class="header">
+                        <div class="header-title">📊 ADMIN</div>
+                        <div class="header-buttons">
+                            <button class="btn-limpiar" onclick="limpiarTodos();">🗑️ LIMPIAR</button>
+                            <button class="btn-salir" onclick="salir();">❌ Salir</button>
+                        </div>
+                    </div>
+                    <div class="tabs">
+                        <button class="tab active" onclick="state.tab = &#39;res&#39;; render();">📊 RESULTADOS</button>
+                        <button class="tab " onclick="state.tab = &#39;apu&#39;; render();">🎯 APUESTAS</button>
+                        <button class="tab " onclick="state.tab = &#39;pre&#39;; render();">❓ PREGUNTAS</button>
+                        <button class="tab " onclick="state.tab = &#39;cuadro&#39;; render();">🏆 CUADRO</button>
+                        <button class="tab " onclick="state.tab = &#39;rank&#39;; render();">📈 RANKING</button>
+                    </div>
+            
+                <div class="card">
+                    <h2 class="section-title">RESULTADOS OFICIALES</h2>
+                    <h3 class="subsection-title">JORNADA 1 (24 PARTIDOS)</h3>
+            
+                    <div class="partido">
+                        <span>Mexico</span>
+                        <input type="number" value="2" onchange="guardarResultado(1, this.value, &#39;0&#39;);" min="0">
+                        <input type="number" value="0" onchange="guardarResultado(1, &#39;2&#39;, this.value);" min="0">
+                        <span>South Africa</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>Korea Republic</span>
+                        <input type="number" value="2" onchange="guardarResultado(2, this.value, &#39;1&#39;);" min="0">
+                        <input type="number" value="1" onchange="guardarResultado(2, &#39;2&#39;, this.value);" min="0">
+                        <span>Czech Republic</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>Canada</span>
+                        <input type="number" value="1" onchange="guardarResultado(3, this.value, &#39;1&#39;);" min="0">
+                        <input type="number" value="1" onchange="guardarResultado(3, &#39;1&#39;, this.value);" min="0">
+                        <span>Bosnia and Herzegovina</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>United States</span>
+                        <input type="number" value="4" onchange="guardarResultado(4, this.value, &#39;1&#39;);" min="0">
+                        <input type="number" value="1" onchange="guardarResultado(4, &#39;4&#39;, this.value);" min="0">
+                        <span>Paraguay</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>Haiti</span>
+                        <input type="number" value="0" onchange="guardarResultado(5, this.value, &#39;1&#39;);" min="0">
+                        <input type="number" value="1" onchange="guardarResultado(5, &#39;0&#39;, this.value);" min="0">
+                        <span>Scotland</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>Australia</span>
+                        <input type="number" value="2" onchange="guardarResultado(6, this.value, &#39;0&#39;);" min="0">
+                        <input type="number" value="0" onchange="guardarResultado(6, &#39;2&#39;, this.value);" min="0">
+                        <span>Turkey</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>Brazil</span>
+                        <input type="number" value="1" onchange="guardarResultado(7, this.value, &#39;1&#39;);" min="0">
+                        <input type="number" value="1" onchange="guardarResultado(7, &#39;1&#39;, this.value);" min="0">
+                        <span>Morocco</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>Qatar</span>
+                        <input type="number" value="1" onchange="guardarResultado(8, this.value, &#39;1&#39;);" min="0">
+                        <input type="number" value="1" onchange="guardarResultado(8, &#39;1&#39;, this.value);" min="0">
+                        <span>Switzerland</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>Ivory Coast</span>
+                        <input type="number" value="1" onchange="guardarResultado(9, this.value, &#39;0&#39;);" min="0">
+                        <input type="number" value="0" onchange="guardarResultado(9, &#39;1&#39;, this.value);" min="0">
+                        <span>Ecuador</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>Germany</span>
+                        <input type="number" value="7" onchange="guardarResultado(10, this.value, &#39;1&#39;);" min="0">
+                        <input type="number" value="1" onchange="guardarResultado(10, &#39;7&#39;, this.value);" min="0">
+                        <span>Curaçao</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>Netherlands</span>
+                        <input type="number" value="2" onchange="guardarResultado(11, this.value, &#39;2&#39;);" min="0">
+                        <input type="number" value="2" onchange="guardarResultado(11, &#39;2&#39;, this.value);" min="0">
+                        <span>Japan</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>Sweden</span>
+                        <input type="number" value="5" onchange="guardarResultado(12, this.value, &#39;1&#39;);" min="0">
+                        <input type="number" value="1" onchange="guardarResultado(12, &#39;5&#39;, this.value);" min="0">
+                        <span>Tunisia</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>Saudi Arabia</span>
+                        <input type="number" value="1" onchange="guardarResultado(13, this.value, &#39;1&#39;);" min="0">
+                        <input type="number" value="1" onchange="guardarResultado(13, &#39;1&#39;, this.value);" min="0">
+                        <span>Uruguay</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>Spain</span>
+                        <input type="number" value="0" onchange="guardarResultado(14, this.value, &#39;0&#39;);" min="0">
+                        <input type="number" value="0" onchange="guardarResultado(14, &#39;0&#39;, this.value);" min="0">
+                        <span>Cape Verde</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>Iran</span>
+                        <input type="number" value="" onchange="guardarResultado(15, this.value, &#39;&#39;);" min="0">
+                        <input type="number" value="" onchange="guardarResultado(15, &#39;&#39;, this.value);" min="0">
+                        <span>New Zealand</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>Belgium</span>
+                        <input type="number" value="1" onchange="guardarResultado(16, this.value, &#39;1&#39;);" min="0">
+                        <input type="number" value="1" onchange="guardarResultado(16, &#39;1&#39;, this.value);" min="0">
+                        <span>Egypt</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>France</span>
+                        <input type="number" value="" onchange="guardarResultado(17, this.value, &#39;&#39;);" min="0">
+                        <input type="number" value="" onchange="guardarResultado(17, &#39;&#39;, this.value);" min="0">
+                        <span>Senegal</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>Iraq</span>
+                        <input type="number" value="" onchange="guardarResultado(18, this.value, &#39;&#39;);" min="0">
+                        <input type="number" value="" onchange="guardarResultado(18, &#39;&#39;, this.value);" min="0">
+                        <span>Norway</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>Argentina</span>
+                        <input type="number" value="" onchange="guardarResultado(19, this.value, &#39;&#39;);" min="0">
+                        <input type="number" value="" onchange="guardarResultado(19, &#39;&#39;, this.value);" min="0">
+                        <span>Algeria</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>Austria</span>
+                        <input type="number" value="" onchange="guardarResultado(20, this.value, &#39;&#39;);" min="0">
+                        <input type="number" value="" onchange="guardarResultado(20, &#39;&#39;, this.value);" min="0">
+                        <span>Jordan</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>Ghana</span>
+                        <input type="number" value="" onchange="guardarResultado(21, this.value, &#39;&#39;);" min="0">
+                        <input type="number" value="" onchange="guardarResultado(21, &#39;&#39;, this.value);" min="0">
+                        <span>Panama</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>England</span>
+                        <input type="number" value="" onchange="guardarResultado(22, this.value, &#39;&#39;);" min="0">
+                        <input type="number" value="" onchange="guardarResultado(22, &#39;&#39;, this.value);" min="0">
+                        <span>Croatia</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>Portugal</span>
+                        <input type="number" value="" onchange="guardarResultado(23, this.value, &#39;&#39;);" min="0">
+                        <input type="number" value="" onchange="guardarResultado(23, &#39;&#39;, this.value);" min="0">
+                        <span>DR Congo</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>Uzbekistan</span>
+                        <input type="number" value="" onchange="guardarResultado(24, this.value, &#39;&#39;);" min="0">
+                        <input type="number" value="" onchange="guardarResultado(24, &#39;&#39;, this.value);" min="0">
+                        <span>Colombia</span>
+                    </div>
+                <h3 class="subsection-title">JORNADA 2 (24 PARTIDOS)</h3>
+                    <div class="partido">
+                        <span>Czech Republic</span>
+                        <input type="number" value="" onchange="guardarResultado(25, this.value, &#39;&#39;);" min="0">
+                        <input type="number" value="" onchange="guardarResultado(25, &#39;&#39;, this.value);" min="0">
+                        <span>South Africa</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>Switzerland</span>
+                        <input type="number" value="" onchange="guardarResultado(26, this.value, &#39;&#39;);" min="0">
+                        <input type="number" value="" onchange="guardarResultado(26, &#39;&#39;, this.value);" min="0">
+                        <span>Bosnia and Herzegovina</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>Canada</span>
+                        <input type="number" value="" onchange="guardarResultado(27, this.value, &#39;&#39;);" min="0">
+                        <input type="number" value="" onchange="guardarResultado(27, &#39;&#39;, this.value);" min="0">
+                        <span>Qatar</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>Mexico</span>
+                        <input type="number" value="" onchange="guardarResultado(28, this.value, &#39;&#39;);" min="0">
+                        <input type="number" value="" onchange="guardarResultado(28, &#39;&#39;, this.value);" min="0">
+                        <span>Korea Republic</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>Brazil</span>
+                        <input type="number" value="" onchange="guardarResultado(29, this.value, &#39;&#39;);" min="0">
+                        <input type="number" value="" onchange="guardarResultado(29, &#39;&#39;, this.value);" min="0">
+                        <span>Haiti</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>Scotland</span>
+                        <input type="number" value="" onchange="guardarResultado(30, this.value, &#39;&#39;);" min="0">
+                        <input type="number" value="" onchange="guardarResultado(30, &#39;&#39;, this.value);" min="0">
+                        <span>Morocco</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>United States</span>
+                        <input type="number" value="" onchange="guardarResultado(31, this.value, &#39;&#39;);" min="0">
+                        <input type="number" value="" onchange="guardarResultado(31, &#39;&#39;, this.value);" min="0">
+                        <span>Australia</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>Turkey</span>
+                        <input type="number" value="" onchange="guardarResultado(32, this.value, &#39;&#39;);" min="0">
+                        <input type="number" value="" onchange="guardarResultado(32, &#39;&#39;, this.value);" min="0">
+                        <span>Paraguay</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>Germany</span>
+                        <input type="number" value="" onchange="guardarResultado(33, this.value, &#39;&#39;);" min="0">
+                        <input type="number" value="" onchange="guardarResultado(33, &#39;&#39;, this.value);" min="0">
+                        <span>Ivory Coast</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>Ecuador</span>
+                        <input type="number" value="" onchange="guardarResultado(34, this.value, &#39;&#39;);" min="0">
+                        <input type="number" value="" onchange="guardarResultado(34, &#39;&#39;, this.value);" min="0">
+                        <span>Curaçao</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>Netherlands</span>
+                        <input type="number" value="" onchange="guardarResultado(35, this.value, &#39;&#39;);" min="0">
+                        <input type="number" value="" onchange="guardarResultado(35, &#39;&#39;, this.value);" min="0">
+                        <span>Sweden</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>Tunisia</span>
+                        <input type="number" value="" onchange="guardarResultado(36, this.value, &#39;&#39;);" min="0">
+                        <input type="number" value="" onchange="guardarResultado(36, &#39;&#39;, this.value);" min="0">
+                        <span>Japan</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>Uruguay</span>
+                        <input type="number" value="" onchange="guardarResultado(37, this.value, &#39;&#39;);" min="0">
+                        <input type="number" value="" onchange="guardarResultado(37, &#39;&#39;, this.value);" min="0">
+                        <span>Cape Verde</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>Spain</span>
+                        <input type="number" value="" onchange="guardarResultado(38, this.value, &#39;&#39;);" min="0">
+                        <input type="number" value="" onchange="guardarResultado(38, &#39;&#39;, this.value);" min="0">
+                        <span>Saudi Arabia</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>Belgium</span>
+                        <input type="number" value="" onchange="guardarResultado(39, this.value, &#39;&#39;);" min="0">
+                        <input type="number" value="" onchange="guardarResultado(39, &#39;&#39;, this.value);" min="0">
+                        <span>Iran</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>New Zealand</span>
+                        <input type="number" value="" onchange="guardarResultado(40, this.value, &#39;&#39;);" min="0">
+                        <input type="number" value="" onchange="guardarResultado(40, &#39;&#39;, this.value);" min="0">
+                        <span>Egypt</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>Norway</span>
+                        <input type="number" value="" onchange="guardarResultado(41, this.value, &#39;&#39;);" min="0">
+                        <input type="number" value="" onchange="guardarResultado(41, &#39;&#39;, this.value);" min="0">
+                        <span>Senegal</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>France</span>
+                        <input type="number" value="" onchange="guardarResultado(42, this.value, &#39;&#39;);" min="0">
+                        <input type="number" value="" onchange="guardarResultado(42, &#39;&#39;, this.value);" min="0">
+                        <span>Iraq</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>Argentina</span>
+                        <input type="number" value="" onchange="guardarResultado(43, this.value, &#39;&#39;);" min="0">
+                        <input type="number" value="" onchange="guardarResultado(43, &#39;&#39;, this.value);" min="0">
+                        <span>Austria</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>Jordan</span>
+                        <input type="number" value="" onchange="guardarResultado(44, this.value, &#39;&#39;);" min="0">
+                        <input type="number" value="" onchange="guardarResultado(44, &#39;&#39;, this.value);" min="0">
+                        <span>Algeria</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>England</span>
+                        <input type="number" value="" onchange="guardarResultado(45, this.value, &#39;&#39;);" min="0">
+                        <input type="number" value="" onchange="guardarResultado(45, &#39;&#39;, this.value);" min="0">
+                        <span>Ghana</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>Panama</span>
+                        <input type="number" value="" onchange="guardarResultado(46, this.value, &#39;&#39;);" min="0">
+                        <input type="number" value="" onchange="guardarResultado(46, &#39;&#39;, this.value);" min="0">
+                        <span>Croatia</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>Portugal</span>
+                        <input type="number" value="" onchange="guardarResultado(47, this.value, &#39;&#39;);" min="0">
+                        <input type="number" value="" onchange="guardarResultado(47, &#39;&#39;, this.value);" min="0">
+                        <span>Uzbekistan</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>Colombia</span>
+                        <input type="number" value="" onchange="guardarResultado(48, this.value, &#39;&#39;);" min="0">
+                        <input type="number" value="" onchange="guardarResultado(48, &#39;&#39;, this.value);" min="0">
+                        <span>DR Congo</span>
+                    </div>
+                <h3 class="subsection-title">JORNADA 3 (24 PARTIDOS)</h3>
+                    <div class="partido">
+                        <span>Scotland</span>
+                        <input type="number" value="" onchange="guardarResultado(49, this.value, &#39;&#39;);" min="0">
+                        <input type="number" value="" onchange="guardarResultado(49, &#39;&#39;, this.value);" min="0">
+                        <span>Brazil</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>Morocco</span>
+                        <input type="number" value="" onchange="guardarResultado(50, this.value, &#39;&#39;);" min="0">
+                        <input type="number" value="" onchange="guardarResultado(50, &#39;&#39;, this.value);" min="0">
+                        <span>Haiti</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>Switzerland</span>
+                        <input type="number" value="" onchange="guardarResultado(51, this.value, &#39;&#39;);" min="0">
+                        <input type="number" value="" onchange="guardarResultado(51, &#39;&#39;, this.value);" min="0">
+                        <span>Canada</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>Bosnia and Herzegovina</span>
+                        <input type="number" value="" onchange="guardarResultado(52, this.value, &#39;&#39;);" min="0">
+                        <input type="number" value="" onchange="guardarResultado(52, &#39;&#39;, this.value);" min="0">
+                        <span>Qatar</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>Czech Republic</span>
+                        <input type="number" value="" onchange="guardarResultado(53, this.value, &#39;&#39;);" min="0">
+                        <input type="number" value="" onchange="guardarResultado(53, &#39;&#39;, this.value);" min="0">
+                        <span>Mexico</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>South Africa</span>
+                        <input type="number" value="" onchange="guardarResultado(54, this.value, &#39;&#39;);" min="0">
+                        <input type="number" value="" onchange="guardarResultado(54, &#39;&#39;, this.value);" min="0">
+                        <span>Korea Republic</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>Curaçao</span>
+                        <input type="number" value="" onchange="guardarResultado(55, this.value, &#39;&#39;);" min="0">
+                        <input type="number" value="" onchange="guardarResultado(55, &#39;&#39;, this.value);" min="0">
+                        <span>Ivory Coast</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>Ecuador</span>
+                        <input type="number" value="" onchange="guardarResultado(56, this.value, &#39;&#39;);" min="0">
+                        <input type="number" value="" onchange="guardarResultado(56, &#39;&#39;, this.value);" min="0">
+                        <span>Germany</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>Japan</span>
+                        <input type="number" value="" onchange="guardarResultado(57, this.value, &#39;&#39;);" min="0">
+                        <input type="number" value="" onchange="guardarResultado(57, &#39;&#39;, this.value);" min="0">
+                        <span>Sweden</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>Tunisia</span>
+                        <input type="number" value="" onchange="guardarResultado(58, this.value, &#39;&#39;);" min="0">
+                        <input type="number" value="" onchange="guardarResultado(58, &#39;&#39;, this.value);" min="0">
+                        <span>Netherlands</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>Turkey</span>
+                        <input type="number" value="" onchange="guardarResultado(59, this.value, &#39;&#39;);" min="0">
+                        <input type="number" value="" onchange="guardarResultado(59, &#39;&#39;, this.value);" min="0">
+                        <span>United States</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>Paraguay</span>
+                        <input type="number" value="" onchange="guardarResultado(60, this.value, &#39;&#39;);" min="0">
+                        <input type="number" value="" onchange="guardarResultado(60, &#39;&#39;, this.value);" min="0">
+                        <span>Australia</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>Norway</span>
+                        <input type="number" value="" onchange="guardarResultado(61, this.value, &#39;&#39;);" min="0">
+                        <input type="number" value="" onchange="guardarResultado(61, &#39;&#39;, this.value);" min="0">
+                        <span>France</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>Senegal</span>
+                        <input type="number" value="" onchange="guardarResultado(62, this.value, &#39;&#39;);" min="0">
+                        <input type="number" value="" onchange="guardarResultado(62, &#39;&#39;, this.value);" min="0">
+                        <span>Iraq</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>Egypt</span>
+                        <input type="number" value="" onchange="guardarResultado(63, this.value, &#39;&#39;);" min="0">
+                        <input type="number" value="" onchange="guardarResultado(63, &#39;&#39;, this.value);" min="0">
+                        <span>Iran</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>New Zealand</span>
+                        <input type="number" value="" onchange="guardarResultado(64, this.value, &#39;&#39;);" min="0">
+                        <input type="number" value="" onchange="guardarResultado(64, &#39;&#39;, this.value);" min="0">
+                        <span>Belgium</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>Cape Verde</span>
+                        <input type="number" value="" onchange="guardarResultado(65, this.value, &#39;&#39;);" min="0">
+                        <input type="number" value="" onchange="guardarResultado(65, &#39;&#39;, this.value);" min="0">
+                        <span>Saudi Arabia</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>Uruguay</span>
+                        <input type="number" value="" onchange="guardarResultado(66, this.value, &#39;&#39;);" min="0">
+                        <input type="number" value="" onchange="guardarResultado(66, &#39;&#39;, this.value);" min="0">
+                        <span>Spain</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>Panama</span>
+                        <input type="number" value="" onchange="guardarResultado(67, this.value, &#39;&#39;);" min="0">
+                        <input type="number" value="" onchange="guardarResultado(67, &#39;&#39;, this.value);" min="0">
+                        <span>England</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>Croatia</span>
+                        <input type="number" value="" onchange="guardarResultado(68, this.value, &#39;&#39;);" min="0">
+                        <input type="number" value="" onchange="guardarResultado(68, &#39;&#39;, this.value);" min="0">
+                        <span>Ghana</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>Algeria</span>
+                        <input type="number" value="" onchange="guardarResultado(69, this.value, &#39;&#39;);" min="0">
+                        <input type="number" value="" onchange="guardarResultado(69, &#39;&#39;, this.value);" min="0">
+                        <span>Austria</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>Jordan</span>
+                        <input type="number" value="" onchange="guardarResultado(70, this.value, &#39;&#39;);" min="0">
+                        <input type="number" value="" onchange="guardarResultado(70, &#39;&#39;, this.value);" min="0">
+                        <span>Argentina</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>Colombia</span>
+                        <input type="number" value="" onchange="guardarResultado(71, this.value, &#39;&#39;);" min="0">
+                        <input type="number" value="" onchange="guardarResultado(71, &#39;&#39;, this.value);" min="0">
+                        <span>Portugal</span>
+                    </div>
+                
+                    <div class="partido">
+                        <span>DR Congo</span>
+                        <input type="number" value="" onchange="guardarResultado(72, this.value, &#39;&#39;);" min="0">
+                        <input type="number" value="" onchange="guardarResultado(72, &#39;&#39;, this.value);" min="0">
+                        <span>Uzbekistan</span>
+                    </div>
+                <h3 class="subsection-title">FASE ELIMINATORIA</h3><h4 style="color: #FFD700; margin-top: 15px; font-weight: bold;">DIECISEISAVOS (16)</h4>
+                        <div class="cruce">
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;dieciseisavos-1&#39;, this.value, &#39;&#39;, &#39;&#39;);" placeholder="Equipo 1">
+                            <span>VS</span>
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;dieciseisavos-1&#39;, &#39;&#39;, this.value, &#39;&#39;);" placeholder="Equipo 2">
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;dieciseisavos-1&#39;, &#39;&#39;, &#39;&#39;, this.value);" placeholder="Ganador">
+                        </div>
+                    
+                        <div class="cruce">
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;dieciseisavos-2&#39;, this.value, &#39;&#39;, &#39;&#39;);" placeholder="Equipo 1">
+                            <span>VS</span>
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;dieciseisavos-2&#39;, &#39;&#39;, this.value, &#39;&#39;);" placeholder="Equipo 2">
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;dieciseisavos-2&#39;, &#39;&#39;, &#39;&#39;, this.value);" placeholder="Ganador">
+                        </div>
+                    
+                        <div class="cruce">
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;dieciseisavos-3&#39;, this.value, &#39;&#39;, &#39;&#39;);" placeholder="Equipo 1">
+                            <span>VS</span>
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;dieciseisavos-3&#39;, &#39;&#39;, this.value, &#39;&#39;);" placeholder="Equipo 2">
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;dieciseisavos-3&#39;, &#39;&#39;, &#39;&#39;, this.value);" placeholder="Ganador">
+                        </div>
+                    
+                        <div class="cruce">
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;dieciseisavos-4&#39;, this.value, &#39;&#39;, &#39;&#39;);" placeholder="Equipo 1">
+                            <span>VS</span>
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;dieciseisavos-4&#39;, &#39;&#39;, this.value, &#39;&#39;);" placeholder="Equipo 2">
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;dieciseisavos-4&#39;, &#39;&#39;, &#39;&#39;, this.value);" placeholder="Ganador">
+                        </div>
+                    
+                        <div class="cruce">
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;dieciseisavos-5&#39;, this.value, &#39;&#39;, &#39;&#39;);" placeholder="Equipo 1">
+                            <span>VS</span>
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;dieciseisavos-5&#39;, &#39;&#39;, this.value, &#39;&#39;);" placeholder="Equipo 2">
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;dieciseisavos-5&#39;, &#39;&#39;, &#39;&#39;, this.value);" placeholder="Ganador">
+                        </div>
+                    
+                        <div class="cruce">
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;dieciseisavos-6&#39;, this.value, &#39;&#39;, &#39;&#39;);" placeholder="Equipo 1">
+                            <span>VS</span>
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;dieciseisavos-6&#39;, &#39;&#39;, this.value, &#39;&#39;);" placeholder="Equipo 2">
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;dieciseisavos-6&#39;, &#39;&#39;, &#39;&#39;, this.value);" placeholder="Ganador">
+                        </div>
+                    
+                        <div class="cruce">
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;dieciseisavos-7&#39;, this.value, &#39;&#39;, &#39;&#39;);" placeholder="Equipo 1">
+                            <span>VS</span>
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;dieciseisavos-7&#39;, &#39;&#39;, this.value, &#39;&#39;);" placeholder="Equipo 2">
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;dieciseisavos-7&#39;, &#39;&#39;, &#39;&#39;, this.value);" placeholder="Ganador">
+                        </div>
+                    
+                        <div class="cruce">
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;dieciseisavos-8&#39;, this.value, &#39;&#39;, &#39;&#39;);" placeholder="Equipo 1">
+                            <span>VS</span>
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;dieciseisavos-8&#39;, &#39;&#39;, this.value, &#39;&#39;);" placeholder="Equipo 2">
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;dieciseisavos-8&#39;, &#39;&#39;, &#39;&#39;, this.value);" placeholder="Ganador">
+                        </div>
+                    
+                        <div class="cruce">
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;dieciseisavos-9&#39;, this.value, &#39;&#39;, &#39;&#39;);" placeholder="Equipo 1">
+                            <span>VS</span>
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;dieciseisavos-9&#39;, &#39;&#39;, this.value, &#39;&#39;);" placeholder="Equipo 2">
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;dieciseisavos-9&#39;, &#39;&#39;, &#39;&#39;, this.value);" placeholder="Ganador">
+                        </div>
+                    
+                        <div class="cruce">
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;dieciseisavos-10&#39;, this.value, &#39;&#39;, &#39;&#39;);" placeholder="Equipo 1">
+                            <span>VS</span>
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;dieciseisavos-10&#39;, &#39;&#39;, this.value, &#39;&#39;);" placeholder="Equipo 2">
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;dieciseisavos-10&#39;, &#39;&#39;, &#39;&#39;, this.value);" placeholder="Ganador">
+                        </div>
+                    
+                        <div class="cruce">
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;dieciseisavos-11&#39;, this.value, &#39;&#39;, &#39;&#39;);" placeholder="Equipo 1">
+                            <span>VS</span>
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;dieciseisavos-11&#39;, &#39;&#39;, this.value, &#39;&#39;);" placeholder="Equipo 2">
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;dieciseisavos-11&#39;, &#39;&#39;, &#39;&#39;, this.value);" placeholder="Ganador">
+                        </div>
+                    
+                        <div class="cruce">
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;dieciseisavos-12&#39;, this.value, &#39;&#39;, &#39;&#39;);" placeholder="Equipo 1">
+                            <span>VS</span>
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;dieciseisavos-12&#39;, &#39;&#39;, this.value, &#39;&#39;);" placeholder="Equipo 2">
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;dieciseisavos-12&#39;, &#39;&#39;, &#39;&#39;, this.value);" placeholder="Ganador">
+                        </div>
+                    
+                        <div class="cruce">
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;dieciseisavos-13&#39;, this.value, &#39;&#39;, &#39;&#39;);" placeholder="Equipo 1">
+                            <span>VS</span>
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;dieciseisavos-13&#39;, &#39;&#39;, this.value, &#39;&#39;);" placeholder="Equipo 2">
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;dieciseisavos-13&#39;, &#39;&#39;, &#39;&#39;, this.value);" placeholder="Ganador">
+                        </div>
+                    
+                        <div class="cruce">
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;dieciseisavos-14&#39;, this.value, &#39;&#39;, &#39;&#39;);" placeholder="Equipo 1">
+                            <span>VS</span>
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;dieciseisavos-14&#39;, &#39;&#39;, this.value, &#39;&#39;);" placeholder="Equipo 2">
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;dieciseisavos-14&#39;, &#39;&#39;, &#39;&#39;, this.value);" placeholder="Ganador">
+                        </div>
+                    
+                        <div class="cruce">
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;dieciseisavos-15&#39;, this.value, &#39;&#39;, &#39;&#39;);" placeholder="Equipo 1">
+                            <span>VS</span>
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;dieciseisavos-15&#39;, &#39;&#39;, this.value, &#39;&#39;);" placeholder="Equipo 2">
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;dieciseisavos-15&#39;, &#39;&#39;, &#39;&#39;, this.value);" placeholder="Ganador">
+                        </div>
+                    
+                        <div class="cruce">
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;dieciseisavos-16&#39;, this.value, &#39;&#39;, &#39;&#39;);" placeholder="Equipo 1">
+                            <span>VS</span>
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;dieciseisavos-16&#39;, &#39;&#39;, this.value, &#39;&#39;);" placeholder="Equipo 2">
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;dieciseisavos-16&#39;, &#39;&#39;, &#39;&#39;, this.value);" placeholder="Ganador">
+                        </div>
+                    <h4 style="color: #FFD700; margin-top: 15px; font-weight: bold;">OCTAVOS (8)</h4>
+                        <div class="cruce">
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;octavos-1&#39;, this.value, &#39;&#39;, &#39;&#39;);" placeholder="Equipo 1">
+                            <span>VS</span>
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;octavos-1&#39;, &#39;&#39;, this.value, &#39;&#39;);" placeholder="Equipo 2">
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;octavos-1&#39;, &#39;&#39;, &#39;&#39;, this.value);" placeholder="Ganador">
+                        </div>
+                    
+                        <div class="cruce">
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;octavos-2&#39;, this.value, &#39;&#39;, &#39;&#39;);" placeholder="Equipo 1">
+                            <span>VS</span>
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;octavos-2&#39;, &#39;&#39;, this.value, &#39;&#39;);" placeholder="Equipo 2">
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;octavos-2&#39;, &#39;&#39;, &#39;&#39;, this.value);" placeholder="Ganador">
+                        </div>
+                    
+                        <div class="cruce">
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;octavos-3&#39;, this.value, &#39;&#39;, &#39;&#39;);" placeholder="Equipo 1">
+                            <span>VS</span>
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;octavos-3&#39;, &#39;&#39;, this.value, &#39;&#39;);" placeholder="Equipo 2">
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;octavos-3&#39;, &#39;&#39;, &#39;&#39;, this.value);" placeholder="Ganador">
+                        </div>
+                    
+                        <div class="cruce">
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;octavos-4&#39;, this.value, &#39;&#39;, &#39;&#39;);" placeholder="Equipo 1">
+                            <span>VS</span>
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;octavos-4&#39;, &#39;&#39;, this.value, &#39;&#39;);" placeholder="Equipo 2">
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;octavos-4&#39;, &#39;&#39;, &#39;&#39;, this.value);" placeholder="Ganador">
+                        </div>
+                    
+                        <div class="cruce">
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;octavos-5&#39;, this.value, &#39;&#39;, &#39;&#39;);" placeholder="Equipo 1">
+                            <span>VS</span>
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;octavos-5&#39;, &#39;&#39;, this.value, &#39;&#39;);" placeholder="Equipo 2">
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;octavos-5&#39;, &#39;&#39;, &#39;&#39;, this.value);" placeholder="Ganador">
+                        </div>
+                    
+                        <div class="cruce">
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;octavos-6&#39;, this.value, &#39;&#39;, &#39;&#39;);" placeholder="Equipo 1">
+                            <span>VS</span>
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;octavos-6&#39;, &#39;&#39;, this.value, &#39;&#39;);" placeholder="Equipo 2">
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;octavos-6&#39;, &#39;&#39;, &#39;&#39;, this.value);" placeholder="Ganador">
+                        </div>
+                    
+                        <div class="cruce">
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;octavos-7&#39;, this.value, &#39;&#39;, &#39;&#39;);" placeholder="Equipo 1">
+                            <span>VS</span>
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;octavos-7&#39;, &#39;&#39;, this.value, &#39;&#39;);" placeholder="Equipo 2">
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;octavos-7&#39;, &#39;&#39;, &#39;&#39;, this.value);" placeholder="Ganador">
+                        </div>
+                    
+                        <div class="cruce">
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;octavos-8&#39;, this.value, &#39;&#39;, &#39;&#39;);" placeholder="Equipo 1">
+                            <span>VS</span>
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;octavos-8&#39;, &#39;&#39;, this.value, &#39;&#39;);" placeholder="Equipo 2">
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;octavos-8&#39;, &#39;&#39;, &#39;&#39;, this.value);" placeholder="Ganador">
+                        </div>
+                    <h4 style="color: #FFD700; margin-top: 15px; font-weight: bold;">CUARTOS (4)</h4>
+                        <div class="cruce">
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;cuartos-1&#39;, this.value, &#39;&#39;, &#39;&#39;);" placeholder="Equipo 1">
+                            <span>VS</span>
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;cuartos-1&#39;, &#39;&#39;, this.value, &#39;&#39;);" placeholder="Equipo 2">
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;cuartos-1&#39;, &#39;&#39;, &#39;&#39;, this.value);" placeholder="Ganador">
+                        </div>
+                    
+                        <div class="cruce">
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;cuartos-2&#39;, this.value, &#39;&#39;, &#39;&#39;);" placeholder="Equipo 1">
+                            <span>VS</span>
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;cuartos-2&#39;, &#39;&#39;, this.value, &#39;&#39;);" placeholder="Equipo 2">
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;cuartos-2&#39;, &#39;&#39;, &#39;&#39;, this.value);" placeholder="Ganador">
+                        </div>
+                    
+                        <div class="cruce">
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;cuartos-3&#39;, this.value, &#39;&#39;, &#39;&#39;);" placeholder="Equipo 1">
+                            <span>VS</span>
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;cuartos-3&#39;, &#39;&#39;, this.value, &#39;&#39;);" placeholder="Equipo 2">
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;cuartos-3&#39;, &#39;&#39;, &#39;&#39;, this.value);" placeholder="Ganador">
+                        </div>
+                    
+                        <div class="cruce">
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;cuartos-4&#39;, this.value, &#39;&#39;, &#39;&#39;);" placeholder="Equipo 1">
+                            <span>VS</span>
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;cuartos-4&#39;, &#39;&#39;, this.value, &#39;&#39;);" placeholder="Equipo 2">
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;cuartos-4&#39;, &#39;&#39;, &#39;&#39;, this.value);" placeholder="Ganador">
+                        </div>
+                    <h4 style="color: #FFD700; margin-top: 15px; font-weight: bold;">SEMIFINAL (2)</h4>
+                        <div class="cruce">
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;semifinal-1&#39;, this.value, &#39;&#39;, &#39;&#39;);" placeholder="Equipo 1">
+                            <span>VS</span>
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;semifinal-1&#39;, &#39;&#39;, this.value, &#39;&#39;);" placeholder="Equipo 2">
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;semifinal-1&#39;, &#39;&#39;, &#39;&#39;, this.value);" placeholder="Ganador">
+                        </div>
+                    
+                        <div class="cruce">
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;semifinal-2&#39;, this.value, &#39;&#39;, &#39;&#39;);" placeholder="Equipo 1">
+                            <span>VS</span>
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;semifinal-2&#39;, &#39;&#39;, this.value, &#39;&#39;);" placeholder="Equipo 2">
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;semifinal-2&#39;, &#39;&#39;, &#39;&#39;, this.value);" placeholder="Ganador">
+                        </div>
+                    <h4 style="color: #FFD700; margin-top: 15px; font-weight: bold;">FINAL (1)</h4>
+                        <div class="cruce">
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;final-1&#39;, this.value, &#39;&#39;, &#39;&#39;);" placeholder="Equipo 1">
+                            <span>VS</span>
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;final-1&#39;, &#39;&#39;, this.value, &#39;&#39;);" placeholder="Equipo 2">
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;final-1&#39;, &#39;&#39;, &#39;&#39;, this.value);" placeholder="Ganador">
+                        </div>
+                    <h4 style="color: #FFD700; margin-top: 15px; font-weight: bold;">TERCERPUESTO (1)</h4>
+                        <div class="cruce">
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;tercerpuesto-1&#39;, this.value, &#39;&#39;, &#39;&#39;);" placeholder="Equipo 1">
+                            <span>VS</span>
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;tercerpuesto-1&#39;, &#39;&#39;, this.value, &#39;&#39;);" placeholder="Equipo 2">
+                            <input type="text" value="" onchange="guardarEliminatoria(&#39;tercerpuesto-1&#39;, &#39;&#39;, &#39;&#39;, this.value);" placeholder="Ganador">
+                        </div>
+                    </div></div></div>
+
+    <script>
+        const PARTICIPANTES = ['Pepe Oriol', 'Enrique Nazario Aresti', 'Borja Seoane', 'Jaime Zamacola', 'Carlos Moreno', 'Bruno Herrero', 'Jose Torrontegui', 'Fer Orteso', 'Jose San Martin', 'Alvaro Ruiz de Alda'];
+        
+        const GRUPOS_MAP = {
+            'A': ['Mexico', 'South Africa', 'Korea Republic', 'Czech Republic'],
+            'B': ['Canada', 'Bosnia and Herzegovina', 'Qatar', 'Switzerland'],
+            'C': ['Brazil', 'Morocco', 'Haiti', 'Scotland'],
+            'D': ['United States', 'Paraguay', 'Australia', 'Turkey'],
+            'E': ['Germany', 'Curaçao', 'Ivory Coast', 'Ecuador'],
+            'F': ['Netherlands', 'Japan', 'Sweden', 'Tunisia'],
+            'G': ['Belgium', 'Egypt', 'Iran', 'New Zealand'],
+            'H': ['Spain', 'Cape Verde', 'Saudi Arabia', 'Uruguay'],
+            'I': ['France', 'Senegal', 'Iraq', 'Norway'],
+            'J': ['Argentina', 'Algeria', 'Austria', 'Jordan'],
+            'K': ['Portugal', 'DR Congo', 'Uzbekistan', 'Colombia'],
+            'L': ['England', 'Croatia', 'Ghana', 'Panama']
+        };
+
+        const PARTIDOS = [
+            // JORNADA 1 (24 partidos)
+            { id: 1, eq1: 'Mexico', eq2: 'South Africa' },
+            { id: 2, eq1: 'Korea Republic', eq2: 'Czech Republic' },
+            { id: 3, eq1: 'Canada', eq2: 'Bosnia and Herzegovina' },
+            { id: 4, eq1: 'United States', eq2: 'Paraguay' },
+            { id: 5, eq1: 'Haiti', eq2: 'Scotland' },
+            { id: 6, eq1: 'Australia', eq2: 'Turkey' },
+            { id: 7, eq1: 'Brazil', eq2: 'Morocco' },
+            { id: 8, eq1: 'Qatar', eq2: 'Switzerland' },
+            { id: 9, eq1: 'Ivory Coast', eq2: 'Ecuador' },
+            { id: 10, eq1: 'Germany', eq2: 'Curaçao' },
+            { id: 11, eq1: 'Netherlands', eq2: 'Japan' },
+            { id: 12, eq1: 'Sweden', eq2: 'Tunisia' },
+            { id: 13, eq1: 'Saudi Arabia', eq2: 'Uruguay' },
+            { id: 14, eq1: 'Spain', eq2: 'Cape Verde' },
+            { id: 15, eq1: 'Iran', eq2: 'New Zealand' },
+            { id: 16, eq1: 'Belgium', eq2: 'Egypt' },
+            { id: 17, eq1: 'France', eq2: 'Senegal' },
+            { id: 18, eq1: 'Iraq', eq2: 'Norway' },
+            { id: 19, eq1: 'Argentina', eq2: 'Algeria' },
+            { id: 20, eq1: 'Austria', eq2: 'Jordan' },
+            { id: 21, eq1: 'Ghana', eq2: 'Panama' },
+            { id: 22, eq1: 'England', eq2: 'Croatia' },
+            { id: 23, eq1: 'Portugal', eq2: 'DR Congo' },
+            { id: 24, eq1: 'Uzbekistan', eq2: 'Colombia' },
+
+            // JORNADA 2 (24 partidos)
+            { id: 25, eq1: 'Czech Republic', eq2: 'South Africa' },
+            { id: 26, eq1: 'Switzerland', eq2: 'Bosnia and Herzegovina' },
+            { id: 27, eq1: 'Canada', eq2: 'Qatar' },
+            { id: 28, eq1: 'Mexico', eq2: 'Korea Republic' },
+            { id: 29, eq1: 'Brazil', eq2: 'Haiti' },
+            { id: 30, eq1: 'Scotland', eq2: 'Morocco' },
+            { id: 31, eq1: 'United States', eq2: 'Australia' },
+            { id: 32, eq1: 'Turkey', eq2: 'Paraguay' },
+            { id: 33, eq1: 'Germany', eq2: 'Ivory Coast' },
+            { id: 34, eq1: 'Ecuador', eq2: 'Curaçao' },
+            { id: 35, eq1: 'Netherlands', eq2: 'Sweden' },
+            { id: 36, eq1: 'Tunisia', eq2: 'Japan' },
+            { id: 37, eq1: 'Uruguay', eq2: 'Cape Verde' },
+            { id: 38, eq1: 'Spain', eq2: 'Saudi Arabia' },
+            { id: 39, eq1: 'Belgium', eq2: 'Iran' },
+            { id: 40, eq1: 'New Zealand', eq2: 'Egypt' },
+            { id: 41, eq1: 'Norway', eq2: 'Senegal' },
+            { id: 42, eq1: 'France', eq2: 'Iraq' },
+            { id: 43, eq1: 'Argentina', eq2: 'Austria' },
+            { id: 44, eq1: 'Jordan', eq2: 'Algeria' },
+            { id: 45, eq1: 'England', eq2: 'Ghana' },
+            { id: 46, eq1: 'Panama', eq2: 'Croatia' },
+            { id: 47, eq1: 'Portugal', eq2: 'Uzbekistan' },
+            { id: 48, eq1: 'Colombia', eq2: 'DR Congo' },
+
+            // JORNADA 3 (24 partidos)
+            { id: 49, eq1: 'Scotland', eq2: 'Brazil' },
+            { id: 50, eq1: 'Morocco', eq2: 'Haiti' },
+            { id: 51, eq1: 'Switzerland', eq2: 'Canada' },
+            { id: 52, eq1: 'Bosnia and Herzegovina', eq2: 'Qatar' },
+            { id: 53, eq1: 'Czech Republic', eq2: 'Mexico' },
+            { id: 54, eq1: 'South Africa', eq2: 'Korea Republic' },
+            { id: 55, eq1: 'Curaçao', eq2: 'Ivory Coast' },
+            { id: 56, eq1: 'Ecuador', eq2: 'Germany' },
+            { id: 57, eq1: 'Japan', eq2: 'Sweden' },
+            { id: 58, eq1: 'Tunisia', eq2: 'Netherlands' },
+            { id: 59, eq1: 'Turkey', eq2: 'United States' },
+            { id: 60, eq1: 'Paraguay', eq2: 'Australia' },
+            { id: 61, eq1: 'Norway', eq2: 'France' },
+            { id: 62, eq1: 'Senegal', eq2: 'Iraq' },
+            { id: 63, eq1: 'Egypt', eq2: 'Iran' },
+            { id: 64, eq1: 'New Zealand', eq2: 'Belgium' },
+            { id: 65, eq1: 'Cape Verde', eq2: 'Saudi Arabia' },
+            { id: 66, eq1: 'Uruguay', eq2: 'Spain' },
+            { id: 67, eq1: 'Panama', eq2: 'England' },
+            { id: 68, eq1: 'Croatia', eq2: 'Ghana' },
+            { id: 69, eq1: 'Algeria', eq2: 'Austria' },
+            { id: 70, eq1: 'Jordan', eq2: 'Argentina' },
+            { id: 71, eq1: 'Colombia', eq2: 'Portugal' },
+            { id: 72, eq1: 'DR Congo', eq2: 'Uzbekistan' }
+        ];
+
+        const FASES = {
+            'dieciseisavos': 16,
+            'octavos': 8,
+            'cuartos': 4,
+            'semifinal': 2,
+            'final': 1,
+            'tercerpuesto': 1
+        };
+
+        let state = {
+            pantalla: 'login',
+            tab: 'res',
+            selPart: '',
+            participante: '',
+            resultados: JSON.parse(localStorage.getItem('mundial_resultados') || '{}'),
+            eliminatoria: JSON.parse(localStorage.getItem('mundial_eliminatoria') || '{}'),
+            apuestas: JSON.parse(localStorage.getItem('mundial_apuestas') || '{}'),
+            preguntas: JSON.parse(localStorage.getItem('mundial_preguntas') || '{}'),
+            respOficiales: JSON.parse(localStorage.getItem('mundial_respuestas_oficiales') || '{"mg":"","pg":"","pe":""}')
+        };
+
+        function calcularPuntos(participante) {
+            let pts = 0;
+            const apu = state.apuestas[participante];
+            
+            if (!apu || typeof apu !== 'object') {
+                return 0;
+            }
+
+            // PUNTOS DE PREGUNTAS ESPECIALES
+            if (apu.mg && apu.mg === state.respOficiales.mg) pts += 5;
+            if (apu.pg && apu.pg === state.respOficiales.pg) pts += 5;
+            if (apu.pe && apu.pe === state.respOficiales.pe) pts += 5;
+
+            // PUNTOS DE FASE GRUPOS
+            if (!apu.grupos || typeof apu.grupos !== 'object') {
+                return pts;
+            }
+
+            PARTIDOS.forEach(part => {
+                const a = apu.grupos[part.id];
+                const r = state.resultados[part.id];
+                
+                if (!a || !r) return;
+                if (a.g1 === '' || a.g1 === undefined || a.g2 === '' || a.g2 === undefined) return;
+                if (r.g1 === '' || r.g1 === undefined || r.g2 === '' || r.g2 === undefined) return;
+                
+                const ag1 = parseInt(a.g1);
+                const ag2 = parseInt(a.g2);
+                const rg1 = parseInt(r.g1);
+                const rg2 = parseInt(r.g2);
+                
+                if (isNaN(ag1) || isNaN(ag2) || isNaN(rg1) || isNaN(rg2)) return;
+                
+                if (ag1 === rg1 && ag2 === rg2) {
+                    pts += 5;
+                } else if ((ag1 > ag2 && rg1 > rg2) || (ag1 < ag2 && rg1 < rg2) || (ag1 === ag2 && rg1 === rg2)) {
+                    pts += 1;
+                }
+            });
+            
+            return pts;
+        }
+
+        function limpiarTodos() {
+            if (confirm('⚠️ ¿Seguro que quieres limpiar TODOS los datos? No se puede deshacer.')) {
+                localStorage.removeItem('mundial_resultados');
+                localStorage.removeItem('mundial_eliminatoria');
+                localStorage.removeItem('mundial_apuestas');
+                localStorage.removeItem('mundial_preguntas');
+                localStorage.removeItem('mundial_respuestas_oficiales');
+                
+                state = {
+                    pantalla: 'login',
+                    tab: 'res',
+                    selPart: '',
+                    participante: '',
+                    resultados: {},
+                    eliminatoria: {},
+                    apuestas: {},
+                    preguntas: {},
+                    respOficiales: {"mg":"","pg":"","pe":""}
+                };
+                
+                alert('✅ Todos los datos han sido eliminados');
+                render();
+            }
+        }
+
+        function render() {
+            const app = document.getElementById('app');
+
+            if (state.pantalla === 'login') {
+                app.innerHTML = `
+                    <div class="login-screen">
+                        <div class="login-box">
+                            <h1>⚽ MUNDIAL 2026</h1>
+                            <button onclick="state.pantalla = 'admin-pwd'; render();">👨‍💼 ADMIN</button>
+                            <button onclick="state.pantalla = 'select'; render();">👤 PARTICIPANTE</button>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            if (state.pantalla === 'admin-pwd') {
+                app.innerHTML = `
+                    <div class="login-screen">
+                        <div class="login-box">
+                            <h1>🔐 CONTRASEÑA</h1>
+                            <input type="password" id="pwd" placeholder="Contraseña" />
+                            <button onclick="verificarAdmin();">Entrar</button>
+                            <button style="background: #999;" onclick="state.pantalla = 'login'; render();">Cancelar</button>
+                        </div>
+                    </div>
+                `;
+                setTimeout(() => document.getElementById('pwd').focus(), 100);
+                return;
+            }
+
+            if (state.pantalla === 'select') {
+                let html = `
+                    <div class="container">
+                        <h1 style="color: #FFD700; margin-bottom: 20px;">Selecciona tu nombre:</h1>
+                        <div class="select-grid">
+                `;
+                PARTICIPANTES.forEach(p => {
+                    html += `<button onclick="seleccionarParticipante('${p}');">${p}</button>`;
+                });
+                html += `
+                        </div>
+                        <button style="background: #999; width: 100%; margin-top: 20px;" onclick="state.pantalla = 'login'; state.participante = ''; render();">Volver</button>
+                    </div>
+                `;
+                app.innerHTML = html;
+                return;
+            }
+
+            if (state.pantalla === 'admin') {
+                renderAdmin();
+                return;
+            }
+
+            if (state.pantalla === 'participante') {
+                renderParticipante();
+                return;
+            }
+        }
+
+        function verificarAdmin() {
+            const pwd = document.getElementById('pwd').value;
+            if (pwd === 'Mundial2026!') {
+                state.pantalla = 'admin';
+                state.tab = 'res';
+                render();
+            } else {
+                alert('❌ Contraseña incorrecta');
+            }
+        }
+
+        function seleccionarParticipante(p) {
+            state.participante = p;
+            state.pantalla = 'participante';
+            state.tab = 'apu';
+            render();
+        }
+
+        function salir() {
+            state.pantalla = 'login';
+            state.participante = '';
+            state.tab = 'res';
+            state.selPart = '';
+            render();
+        }
+
+        function renderAdmin() {
+            const app = document.getElementById('app');
+            let html = `
+                <div class="container">
+                    <div class="header">
+                        <div class="header-title">📊 ADMIN</div>
+                        <div class="header-buttons">
+                            <button class="btn-limpiar" onclick="limpiarTodos();">🗑️ LIMPIAR</button>
+                            <button class="btn-salir" onclick="salir();">❌ Salir</button>
+                        </div>
+                    </div>
+                    <div class="tabs">
+                        <button class="tab ${state.tab === 'res' ? 'active' : ''}" onclick="state.tab = 'res'; render();">📊 RESULTADOS</button>
+                        <button class="tab ${state.tab === 'apu' ? 'active' : ''}" onclick="state.tab = 'apu'; render();">🎯 APUESTAS</button>
+                        <button class="tab ${state.tab === 'pre' ? 'active' : ''}" onclick="state.tab = 'pre'; render();">❓ PREGUNTAS</button>
+                        <button class="tab ${state.tab === 'cuadro' ? 'active' : ''}" onclick="state.tab = 'cuadro'; render();">🏆 CUADRO</button>
+                        <button class="tab ${state.tab === 'rank' ? 'active' : ''}" onclick="state.tab = 'rank'; render();">📈 RANKING</button>
+                    </div>
+            `;
+
+            if (state.tab === 'res') {
+                html += renderTabResultados();
+            } else if (state.tab === 'apu') {
+                html += renderTabApuestas();
+            } else if (state.tab === 'pre') {
+                html += renderTabPreguntas();
+            } else if (state.tab === 'cuadro') {
+                html += renderTabCuadro();
+            } else if (state.tab === 'rank') {
+                html += renderTabRanking();
+            }
+
+            html += `</div>`;
+            app.innerHTML = html;
+        }
+
+        function renderTabResultados() {
+            let html = `
+                <div class="card">
+                    <h2 class="section-title">RESULTADOS OFICIALES</h2>
+                    <h3 class="subsection-title">JORNADA 1 (24 PARTIDOS)</h3>
+            `;
+            for (let i = 1; i <= 24; i++) {
+                const p = PARTIDOS[i-1];
+                const r = state.resultados[p.id] || { g1: '', g2: '' };
+                html += `
+                    <div class="partido">
+                        <span>${p.eq1}</span>
+                        <input type="number" value="${r.g1}" onChange="guardarResultado(${p.id}, this.value, '${r.g2}');" min="0" />
+                        <input type="number" value="${r.g2}" onChange="guardarResultado(${p.id}, '${r.g1}', this.value);" min="0" />
+                        <span>${p.eq2}</span>
+                    </div>
+                `;
+            }
+
+            html += `<h3 class="subsection-title">JORNADA 2 (24 PARTIDOS)</h3>`;
+            for (let i = 25; i <= 48; i++) {
+                const p = PARTIDOS[i-1];
+                const r = state.resultados[p.id] || { g1: '', g2: '' };
+                html += `
+                    <div class="partido">
+                        <span>${p.eq1}</span>
+                        <input type="number" value="${r.g1}" onChange="guardarResultado(${p.id}, this.value, '${r.g2}');" min="0" />
+                        <input type="number" value="${r.g2}" onChange="guardarResultado(${p.id}, '${r.g1}', this.value);" min="0" />
+                        <span>${p.eq2}</span>
+                    </div>
+                `;
+            }
+
+            html += `<h3 class="subsection-title">JORNADA 3 (24 PARTIDOS)</h3>`;
+            for (let i = 49; i <= 72; i++) {
+                const p = PARTIDOS[i-1];
+                const r = state.resultados[p.id] || { g1: '', g2: '' };
+                html += `
+                    <div class="partido">
+                        <span>${p.eq1}</span>
+                        <input type="number" value="${r.g1}" onChange="guardarResultado(${p.id}, this.value, '${r.g2}');" min="0" />
+                        <input type="number" value="${r.g2}" onChange="guardarResultado(${p.id}, '${r.g1}', this.value);" min="0" />
+                        <span>${p.eq2}</span>
+                    </div>
+                `;
+            }
+
+            html += `<h3 class="subsection-title">FASE ELIMINATORIA</h3>`;
+            
+            Object.keys(FASES).forEach(fase => {
+                const m = FASES[fase];
+                html += `<h4 style="color: #FFD700; margin-top: 15px; font-weight: bold;">${fase.toUpperCase()} (${m})</h4>`;
+                for (let i = 1; i <= m; i++) {
+                    const id = `${fase}-${i}`;
+                    const e = state.eliminatoria[id] || { eq1: '', eq2: '', ganador: '' };
+                    html += `
+                        <div class="cruce">
+                            <input type="text" value="${e.eq1}" onChange="guardarEliminatoria('${id}', this.value, '${e.eq2}', '${e.ganador}');" placeholder="Equipo 1" />
+                            <span>VS</span>
+                            <input type="text" value="${e.eq2}" onChange="guardarEliminatoria('${id}', '${e.eq1}', this.value, '${e.ganador}');" placeholder="Equipo 2" />
+                            <input type="text" value="${e.ganador}" onChange="guardarEliminatoria('${id}', '${e.eq1}', '${e.eq2}', this.value);" placeholder="Ganador" />
+                        </div>
+                    `;
+                }
+            });
+
+            html += `</div>`;
+            return html;
+        }
+
+        function renderTabApuestas() {
+            let html = `
+                <div class="card">
+                    <h2 class="section-title">APUESTAS DE PARTICIPANTES</h2>
+                    <select onChange="state.selPart = this.value; render();">
+                        <option value="">-- Selecciona participante --</option>
+            `;
+            PARTICIPANTES.forEach(p => {
+                html += `<option value="${p}" ${state.selPart === p ? 'selected' : ''}>${p}</option>`;
+            });
+            html += `</select>`;
+
+            if (state.selPart) {
+                html += `
+                    <h3 class="subsection-title">PREGUNTAS ESPECIALES</h3>
+                    <div class="pregunta-admin">
+                        <label style="color: #FFD700; font-weight: bold;">🥅 Máximo Goleador:</label>
+                        <input type="text" value="${state.apuestas[state.selPart]?.mg || ''}" onChange="guardarApuestaPregunta('${state.selPart}', 'mg', this.value);" placeholder="Jugador" />
+                    </div>
+                    <div class="pregunta-admin">
+                        <label style="color: #FFD700; font-weight: bold;">⚽ Primer Goleador:</label>
+                        <input type="text" value="${state.apuestas[state.selPart]?.pg || ''}" onChange="guardarApuestaPregunta('${state.selPart}', 'pg', this.value);" placeholder="Jugador" />
+                    </div>
+                    <div class="pregunta-admin">
+                        <label style="color: #FFD700; font-weight: bold;">🟥 Primer Expulsado:</label>
+                        <input type="text" value="${state.apuestas[state.selPart]?.pe || ''}" onChange="guardarApuestaPregunta('${state.selPart}', 'pe', this.value);" placeholder="Jugador" />
+                    </div>
+
+                    <h3 class="subsection-title">JORNADA 1 (24 PARTIDOS)</h3>
+                `;
+                for (let i = 1; i <= 24; i++) {
+                    const p = PARTIDOS[i-1];
+                    const a = state.apuestas[state.selPart]?.grupos?.[p.id] || { g1: '', g2: '' };
+                    html += `
+                        <div class="partido">
+                            <span>${p.eq1}</span>
+                            <input type="number" value="${a.g1}" onChange="guardarApuesta('${state.selPart}', 'grupos', ${p.id}, this.value, '${a.g2}');" min="0" />
+                            <input type="number" value="${a.g2}" onChange="guardarApuesta('${state.selPart}', 'grupos', ${p.id}, '${a.g1}', this.value);" min="0" />
+                            <span>${p.eq2}</span>
+                        </div>
+                    `;
+                }
+
+                html += `<h3 class="subsection-title">JORNADA 2 (24 PARTIDOS)</h3>`;
+                for (let i = 25; i <= 48; i++) {
+                    const p = PARTIDOS[i-1];
+                    const a = state.apuestas[state.selPart]?.grupos?.[p.id] || { g1: '', g2: '' };
+                    html += `
+                        <div class="partido">
+                            <span>${p.eq1}</span>
+                            <input type="number" value="${a.g1}" onChange="guardarApuesta('${state.selPart}', 'grupos', ${p.id}, this.value, '${a.g2}');" min="0" />
+                            <input type="number" value="${a.g2}" onChange="guardarApuesta('${state.selPart}', 'grupos', ${p.id}, '${a.g1}', this.value);" min="0" />
+                            <span>${p.eq2}</span>
+                        </div>
+                    `;
+                }
+
+                html += `<h3 class="subsection-title">JORNADA 3 (24 PARTIDOS)</h3>`;
+                for (let i = 49; i <= 72; i++) {
+                    const p = PARTIDOS[i-1];
+                    const a = state.apuestas[state.selPart]?.grupos?.[p.id] || { g1: '', g2: '' };
+                    html += `
+                        <div class="partido">
+                            <span>${p.eq1}</span>
+                            <input type="number" value="${a.g1}" onChange="guardarApuesta('${state.selPart}', 'grupos', ${p.id}, this.value, '${a.g2}');" min="0" />
+                            <input type="number" value="${a.g2}" onChange="guardarApuesta('${state.selPart}', 'grupos', ${p.id}, '${a.g1}', this.value);" min="0" />
+                            <span>${p.eq2}</span>
+                        </div>
+                    `;
+                }
+
+                html += `<h3 class="subsection-title">FASE ELIMINATORIA</h3>`;
+                
+                Object.keys(FASES).forEach(fase => {
+                    const m = FASES[fase];
+                    html += `<h4 style="color: #FFD700; margin-top: 15px; font-weight: bold;">${fase.toUpperCase()} (${m})</h4>`;
+                    for (let i = 1; i <= m; i++) {
+                        const id = `${fase}-${i}`;
+                        const a = state.apuestas[state.selPart]?.[fase]?.[id] || { eq1: '', eq2: '', ganador: '' };
+                        html += `
+                            <div class="cruce">
+                                <input type="text" value="${a.eq1}" onChange="guardarApuestaElim('${state.selPart}', '${fase}', '${id}', this.value, '${a.eq2}', '${a.ganador}');" placeholder="Equipo 1" />
+                                <span>VS</span>
+                                <input type="text" value="${a.eq2}" onChange="guardarApuestaElim('${state.selPart}', '${fase}', '${id}', '${a.eq1}', this.value, '${a.ganador}');" placeholder="Equipo 2" />
+                                <input type="text" value="${a.ganador}" onChange="guardarApuestaElim('${state.selPart}', '${fase}', '${id}', '${a.eq1}', '${a.eq2}', this.value);" placeholder="Ganador" />
+                            </div>
+                        `;
+                    }
+                });
+
+                html += `<button class="btn-guardar" onclick="alert('✅ APUESTAS GUARDADAS CORRECTAMENTE'); render();">💾 GUARDAR APUESTAS</button>`;
+            }
+            html += `</div>`;
+            return html;
+        }
+
+        function renderTabPreguntas() {
+            let html = `
+                <div class="card">
+                    <h2 class="section-title">PREGUNTAS ESPECIALES</h2>
+                    <h3 style="color: #FFD700; margin-bottom: 15px; font-weight: bold;">RESPUESTAS OFICIALES</h3>
+                    <div class="pregunta-admin">
+                        <label style="color: #FFD700; font-weight: bold;">🥅 Máximo Goleador:</label>
+                        <input type="text" value="${state.respOficiales.mg}" onChange="guardarRespOficial('mg', this.value);" placeholder="Jugador" />
+                    </div>
+                    <div class="pregunta-admin">
+                        <label style="color: #FFD700; font-weight: bold;">⚽ Primer Goleador:</label>
+                        <input type="text" value="${state.respOficiales.pg}" onChange="guardarRespOficial('pg', this.value);" placeholder="Jugador" />
+                    </div>
+                    <div class="pregunta-admin">
+                        <label style="color: #FFD700; font-weight: bold;">🟥 Primer Expulsado:</label>
+                        <input type="text" value="${state.respOficiales.pe}" onChange="guardarRespOficial('pe', this.value);" placeholder="Jugador" />
+                    </div>
+                    <button onclick="alert('✅ Respuestas oficiales guardadas');">💾 GUARDAR</button>
+
+                    <hr style="border: 1px solid rgba(255,215,0,0.2); margin: 30px 0;" />
+
+                    <h3 style="color: #FFD700; margin-bottom: 15px; font-weight: bold;">RESPUESTAS DE PARTICIPANTES</h3>
+                    <select onChange="render();" id="selPartPre" style="margin-bottom: 20px;">
+                        <option value="">-- Selecciona participante --</option>
+            `;
+            PARTICIPANTES.forEach(p => {
+                html += `<option value="${p}">${p}</option>`;
+            });
+            html += `</select>`;
+
+            const selPartPre = document.getElementById('selPartPre')?.value || '';
+            if (selPartPre) {
+                const resp = state.apuestas[selPartPre] || {};
+                html += `
+                    <div style="padding: 15px; background: rgba(0,82,204,0.1); border-radius: 8px;">
+                        <p><strong>🥅 Máximo Goleador:</strong> ${resp.mg || 'Sin respuesta'}</p>
+                        <p><strong>⚽ Primer Goleador:</strong> ${resp.pg || 'Sin respuesta'}</p>
+                        <p><strong>🟥 Primer Expulsado:</strong> ${resp.pe || 'Sin respuesta'}</p>
+                    </div>
+                `;
+            }
+
+            html += `</div>`;
+            return html;
+        }
+
+        function renderTabCuadro() {
+            let html = `<div class="card"><h2 class="section-title">CUADRO DEL MUNDIAL</h2>`;
+            
+            Object.keys(GRUPOS_MAP).forEach(g => {
+                html += `<h3 class="subsection-title">GRUPO ${g}</h3>`;
+                html += `<table class="tabla"><thead><tr><th>Equipo</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th>GF</th><th>GC</th><th>Dif</th><th>PTS</th></tr></thead><tbody>`;
+                
+                const equipos = GRUPOS_MAP[g];
+                const stats = {};
+                equipos.forEach(eq => {
+                    stats[eq] = { pj: 0, g: 0, e: 0, p: 0, gf: 0, gc: 0, pts: 0 };
+                });
+                
+                PARTIDOS.forEach(p => {
+                    if (equipos.includes(p.eq1) && equipos.includes(p.eq2)) {
+                        const r = state.resultados[p.id];
+                        if (r && r.g1 !== '' && r.g2 !== '') {
+                            const g1 = parseInt(r.g1) || 0, g2 = parseInt(r.g2) || 0;
+                            stats[p.eq1].pj++; stats[p.eq1].gf += g1; stats[p.eq1].gc += g2;
+                            stats[p.eq2].pj++; stats[p.eq2].gf += g2; stats[p.eq2].gc += g1;
+                            
+                            if (g1 > g2) { stats[p.eq1].pts += 3; stats[p.eq1].g++; stats[p.eq2].p++; }
+                            else if (g2 > g1) { stats[p.eq2].pts += 3; stats[p.eq2].g++; stats[p.eq1].p++; }
+                            else { stats[p.eq1].pts += 1; stats[p.eq1].e++; stats[p.eq2].pts += 1; stats[p.eq2].e++; }
+                        }
+                    }
+                });
+                
+                const sorted = Object.keys(stats).map(eq => ({eq, ...stats[eq], dif: stats[eq].gf - stats[eq].gc})).sort((a,b) => b.pts - a.pts || b.dif - a.dif || b.gf - a.gf);
+                
+                sorted.forEach((s, idx) => {
+                    html += `<tr><td>${s.eq}</td><td>${s.pj}</td><td>${s.g}</td><td>${s.e}</td><td>${s.p}</td><td>${s.gf}</td><td>${s.gc}</td><td>${s.dif > 0 ? '+' : ''}${s.dif}</td><td style="color: #FFD700; font-weight: bold;">${s.pts}</td></tr>`;
+                });
+                html += `</tbody></table>`;
+            });
+
+            html += `<h3 class="subsection-title">FASE ELIMINATORIA</h3><div class="arbol">`;
+            
+            Object.keys(FASES).forEach(fase => {
+                const m = FASES[fase];
+                html += `<div class="arbol-fase"><div class="arbol-titulo">${fase.toUpperCase()} (${m})</div>`;
+                
+                for (let i = 1; i <= m; i++) {
+                    const id = `${fase}-${i}`;
+                    const e = state.eliminatoria[id] || { eq1: '', eq2: '', ganador: '' };
+                    html += `
+                        <div class="arbol-cruce">
+                            <div class="arbol-eq">${e.eq1 || '?'}</div>
+                            <div class="arbol-vs">VS</div>
+                            <div class="arbol-eq">${e.eq2 || '?'}</div>
+                            <div class="arbol-ganador">${e.ganador || '-'}</div>
+                        </div>
+                    `;
+                }
+                html += `</div>`;
+            });
+
+            html += `</div></div>`;
+            return html;
+        }
+
+        function renderTabRanking() {
+            let html = `<div class="card"><h2 class="section-title">RANKING DE PARTICIPANTES</h2>`;
+            
+            const ranking = PARTICIPANTES.map(p => {
+                const pts = calcularPuntos(p);
+                return {nombre: p, pts};
+            }).sort((a,b) => b.pts - a.pts);
+
+            ranking.forEach((r, idx) => {
+                html += `
+                    <div class="ranking-item">
+                        <div class="ranking-pos">${idx + 1}º</div>
+                        <div class="ranking-name">${r.nombre}</div>
+                        <div class="ranking-pts">${r.pts} pts</div>
+                    </div>
+                `;
+            });
+
+            html += `</div>`;
+            return html;
+        }
+
+        function renderParticipante() {
+            const app = document.getElementById('app');
+            let html = `
+                <div class="container">
+                    <div class="header">
+                        <div class="header-title">👤 ${state.participante}</div>
+                        <div class="header-buttons">
+                            <button class="btn-salir" onclick="salir();">❌ Salir</button>
+                        </div>
+                    </div>
+                    <div class="tabs">
+                        <button class="tab ${state.tab === 'apu' ? 'active' : ''}" onclick="state.tab = 'apu'; render();">📝 MIS APUESTAS</button>
+                        <button class="tab ${state.tab === 'cuadro' ? 'active' : ''}" onclick="state.tab = 'cuadro'; render();">🏆 CUADRO</button>
+                        <button class="tab ${state.tab === 'rank' ? 'active' : ''}" onclick="state.tab = 'rank'; render();">📈 RANKING</button>
+                    </div>
+            `;
+
+            if (state.tab === 'apu') {
+                html += `
+                    <div class="card">
+                        <h3 class="subsection-title">PREGUNTAS ESPECIALES</h3>
+                        <div style="padding: 10px; background: rgba(0,82,204,0.05); border-radius: 4px; margin-bottom: 15px;">
+                            <p><strong>🥅 Máximo Goleador:</strong> ${state.apuestas[state.participante]?.mg || 'Sin respuesta'}</p>
+                            <p><strong>⚽ Primer Goleador:</strong> ${state.apuestas[state.participante]?.pg || 'Sin respuesta'}</p>
+                            <p><strong>🟥 Primer Expulsado:</strong> ${state.apuestas[state.participante]?.pe || 'Sin respuesta'}</p>
+                        </div>
+
+                        <h3 class="subsection-title">JORNADA 1 (24 PARTIDOS)</h3>
+                `;
+
+                for (let i = 1; i <= 24; i++) {
+                    const p = PARTIDOS[i-1];
+                    const a = state.apuestas[state.participante]?.grupos?.[p.id] || { g1: '', g2: '' };
+                    html += `
+                        <div class="partido">
+                            <span>${p.eq1}</span>
+                            <span style="text-align: center;">${a.g1 || '-'}</span>
+                            <span style="text-align: center;">${a.g2 || '-'}</span>
+                            <span>${p.eq2}</span>
+                        </div>
+                    `;
+                }
+
+                html += `<h3 class="subsection-title">JORNADA 2 (24 PARTIDOS)</h3>`;
+                for (let i = 25; i <= 48; i++) {
+                    const p = PARTIDOS[i-1];
+                    const a = state.apuestas[state.participante]?.grupos?.[p.id] || { g1: '', g2: '' };
+                    html += `
+                        <div class="partido">
+                            <span>${p.eq1}</span>
+                            <span style="text-align: center;">${a.g1 || '-'}</span>
+                            <span style="text-align: center;">${a.g2 || '-'}</span>
+                            <span>${p.eq2}</span>
+                        </div>
+                    `;
+                }
+
+                html += `<h3 class="subsection-title">JORNADA 3 (24 PARTIDOS)</h3>`;
+                for (let i = 49; i <= 72; i++) {
+                    const p = PARTIDOS[i-1];
+                    const a = state.apuestas[state.participante]?.grupos?.[p.id] || { g1: '', g2: '' };
+                    html += `
+                        <div class="partido">
+                            <span>${p.eq1}</span>
+                            <span style="text-align: center;">${a.g1 || '-'}</span>
+                            <span style="text-align: center;">${a.g2 || '-'}</span>
+                            <span>${p.eq2}</span>
+                        </div>
+                    `;
+                }
+
+                html += `<h3 class="subsection-title">FASE ELIMINATORIA</h3>`;
+                
+                Object.keys(FASES).forEach(fase => {
+                    const m = FASES[fase];
+                    html += `<h4 style="color: #FFD700; margin-top: 15px; font-weight: bold;">${fase.toUpperCase()} (${m})</h4>`;
+                    for (let i = 1; i <= m; i++) {
+                        const id = `${fase}-${i}`;
+                        const a = state.apuestas[state.participante]?.[fase]?.[id] || { eq1: '', eq2: '', ganador: '' };
+                        html += `
+                            <div class="cruce">
+                                <span style="text-align: center;">${a.eq1 || '-'}</span>
+                                <span style="text-align: center;">VS</span>
+                                <span style="text-align: center;">${a.eq2 || '-'}</span>
+                                <span style="text-align: center; font-weight: bold; color: #FFD700;">${a.ganador || '-'}</span>
+                            </div>
+                        `;
+                    }
+                });
+
+                html += `</div>`;
+            } else if (state.tab === 'cuadro') {
+                html += renderTabCuadro();
+            } else if (state.tab === 'rank') {
+                html += renderTabRanking();
+            }
+
+            html += `</div>`;
+            app.innerHTML = html;
+        }
+
+        function guardarResultado(id, g1, g2) {
+            state.resultados[id] = { g1, g2 };
+            localStorage.setItem('mundial_resultados', JSON.stringify(state.resultados));
+        }
+
+        function guardarEliminatoria(id, eq1, eq2, ganador) {
+            state.eliminatoria[id] = { eq1, eq2, ganador };
+            localStorage.setItem('mundial_eliminatoria', JSON.stringify(state.eliminatoria));
+        }
+
+        function guardarApuesta(part, fase, id, g1, g2) {
+            if (!state.apuestas[part]) state.apuestas[part] = {};
+            if (!state.apuestas[part][fase]) state.apuestas[part][fase] = {};
+            state.apuestas[part][fase][id] = { g1, g2 };
+            localStorage.setItem('mundial_apuestas', JSON.stringify(state.apuestas));
+        }
+
+        function guardarApuestaPregunta(part, campo, valor) {
+            if (!state.apuestas[part]) state.apuestas[part] = {};
+            state.apuestas[part][campo] = valor;
+            localStorage.setItem('mundial_apuestas', JSON.stringify(state.apuestas));
+        }
+
+        function guardarApuestaElim(part, fase, id, eq1, eq2, ganador) {
+            if (!state.apuestas[part]) state.apuestas[part] = {};
+            if (!state.apuestas[part][fase]) state.apuestas[part][fase] = {};
+            state.apuestas[part][fase][id] = { eq1, eq2, ganador };
+            localStorage.setItem('mundial_apuestas', JSON.stringify(state.apuestas));
+        }
+
+        function guardarRespOficial(campo, valor) {
+            state.respOficiales[campo] = valor;
+            localStorage.setItem('mundial_respuestas_oficiales', JSON.stringify(state.respOficiales));
+        }
+
+        render();
+    </script>
+
+
+</body></html>
